@@ -9,7 +9,7 @@ export const OBJETIVOS: { id: GoalId; label: string; why: string }[] = [
   { id: 'entrenar', label: 'Entrenar fuerte', why: 'Con el estrógeno arriba hay más energía para apretar. Mejor no en recarga ni en Mimos.' },
   { id: 'competir', label: 'Competir o un examen', why: 'Días con energía y sin regla prevista.' },
   { id: 'conversacion', label: 'Una conversación difícil', why: 'Pelz: del día 2 hasta poco antes de ovular es cuando mejor se gestionan los conflictos.' },
-  { id: 'decidir', label: 'Decidir o lanzar algo', why: 'Claridad en Poder 1 y creatividad a tope en Manifestación.' },
+  { id: 'decidir', label: 'Decidir o lanzar algo', why: 'Claridad en Despegue y creatividad a tope en Manifestación.' },
   { id: 'conectar', label: 'Salir y conectar', why: 'Alrededor de la ovulación: ganas de gente, de hablar y de fiesta.' },
   { id: 'descansar', label: 'Descansar y reflexionar', why: 'Recarga y Mimos: el cuerpo pide calma, sofá y pensar.' },
   { id: 'viaje', label: 'Un viaje sin regla', why: 'Días en los que no se espera la regla, ni siquiera con margen.' },

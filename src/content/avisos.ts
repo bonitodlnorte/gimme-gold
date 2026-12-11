@@ -16,7 +16,7 @@ export const AVISOS_ELLA: Record<EventoElla, AvisoCopy> = {
     body: 'Energía, labia y ganas de todo. Si tienes algo que pedir, negociar o presentar, esta es tu semana.',
   },
   poder2: {
-    title: 'Entras en Poder 2',
+    title: 'Entras en la fase de descenso',
     body: 'Bajan las hormonas y sube el foco. Buena semana para cerrar cosas; menos buena para decidir a lo loco.',
   },
   mimos: {
@@ -44,11 +44,11 @@ export const AVISOS_PAREJA: Record<PartnerState, AvisoCopy> = {
   },
   poder2: {
     title: 'Bajón hormonal a la vista',
-    body: 'Ni el tema del verano, ni el de tu madre, ni el de quién plancha. Yo he hecho testamento esta mañana.',
+    body: 'Ni el tema del verano, ni el de tu madre, ni el de quién plancha. Yo hoy hablo bajito y traigo merienda.',
   },
   mimos: {
     title: 'Semana de mimos',
-    body: 'Calma, hidratos y llevarle la razón un poquito más. No es manipulación, es supervivencia. La tuya.',
+    body: 'Calma, hidratos y menos frentes abiertos. No es capricho: esta semana todo le pesa el doble.',
   },
   'codigo-rojo': {
     title: 'Código rojo',

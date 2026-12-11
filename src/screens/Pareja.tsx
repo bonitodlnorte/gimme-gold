@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Billy, type BillyMood } from '../components/Billy'
 import { Purpurina, celebrateToday, partyFor, useThemeColor, type PartyKind } from '../components/Purpurina'
 import { Flame, PHASE_HEX } from './Plan'
-import { AVISO_ORIENTATIVO_PAREJA, ENLACE_NO_VALIDO, FOTOS_PAREJA, PARA_PAREJA, PLANES_PAREJA, avisoProximo } from '../content/pareja'
+import { AVISO_ORIENTATIVO_PAREJA, ENLACE_NO_VALIDO, FOTOS_PAREJA, NO_ES_CUENTO, PARA_PAREJA, PLANES_PAREJA, POR_QUE_PAREJA, avisoProximo } from '../content/pareja'
 import { avisoPareja } from '../domain/avisos'
 import { toJsDate, today } from '../domain/dates'
 import { partnerStatus, type PartnerSegment, type PartnerState } from '../domain/partner'
@@ -169,6 +169,22 @@ export function ParejaVista({ view, preview = false, children }: { view: Partner
             <span>Billy, tu coach de supervivencia</span>
             {copy.billy}
           </p>
+
+          {/* The plain truth next to the joke. Not when phases are only orientative: with hormonal
+              contraception it would not be true, and he must not learn why they are orientative. */}
+          {!status.orientative && (
+            <section className="pareja__pasa">
+              <h2 className="eyebrow">Qué le está pasando</h2>
+              <p>{copy.pasa}</p>
+              <p className="pareja__cuento">{NO_ES_CUENTO}</p>
+              <details>
+                <summary>{POR_QUE_PAREJA.titulo}</summary>
+                {POR_QUE_PAREJA.parrafos.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </details>
+            </section>
+          )}
 
           {status.upcoming && <p className="ciclo__note ciclo__note--info">{avisoProximo(status.upcoming.to, status.upcoming.inDays)}</p>}
           {status.orientative && <p className="ciclo__note ciclo__note--warn">{AVISO_ORIENTATIVO_PAREJA}</p>}

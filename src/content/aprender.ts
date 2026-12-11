@@ -19,7 +19,7 @@ export const FICHAS_FASE: Record<Phase, FichaFase> = {
   poder1: {
     resumen: 'Sube el estrógeno. Buen momento para hablar de lo difícil.',
     hormonas:
-      'Empieza con la regla. Los primeros días las hormonas están bajas y, a partir del día 3 más o menos, el estrógeno empieza a subir. Con estrógeno se aguanta mejor el estrés.',
+      'Empieza con la regla. Los primeros días las hormonas están bajas y, a partir del día 3 más o menos, el estrógeno empieza a subir. Con él sube la serotonina, que tiene que ver con el ánimo.',
     teSientes:
       'Los días 1 y 2 puede que necesites espacio y descanso. Después llegan la claridad mental y las ganas de hablar y de ver gente.',
     teConviene: [
@@ -32,6 +32,7 @@ export const FICHAS_FASE: Record<Phase, FichaFase> = {
     ojo: [
       'Lo de comer menos hidratos según la fase es una recomendación de Pelz con poca evidencia detrás. Si te sienta bien, adelante; si no, no pasa nada.',
       'Si la regla te duele tanto que no puedes hacer vida normal, o sangras muchísimo, consúltalo con tu médica. Puede haber causas como endometriosis o miomas que conviene descartar.',
+      'Mindy Pelz llama a esta fase «Power Phase 1».',
     ],
   },
   manifestacion: {
@@ -56,16 +57,16 @@ export const FICHAS_FASE: Record<Phase, FichaFase> = {
     teSientes: 'Puede que notes un bajón de ánimo o más irritabilidad, aunque todavía tengas fuerza para trabajar y entrenar.',
     teConviene: [
       { tema: 'Trabajo', texto: 'Puedes seguir a buen ritmo. Pelz dice que se puede ir a tope hasta el final de esta fase.' },
-      { tema: 'Conversaciones', texto: 'Mejor no sacar conflictos estos días. Guárdalos para el próximo Poder 1.' },
+      { tema: 'Conversaciones', texto: 'Mejor no sacar conflictos estos días. Guárdalos para el próximo Despegue.' },
       { tema: 'Cuidarte', texto: 'Sé amable contigo si el ánimo baja. Es química, no eres tú.' },
     ],
     pareja: 'Bajón hormonal: amabilidad extra y nada de discusiones.',
-    ojo: ['Es la fase de la que Pelz habla menos. Tómalo como orientación.'],
+    ojo: ['Es la fase de la que Pelz habla menos. Tómalo como orientación.', 'Ella la llama «Power Phase 2», por lo que el cuerpo todavía aguanta, no por el ánimo.'],
   },
   mimos: {
     resumen: 'Semana antes de la regla. Ni ayunos ni entrenos a muerte.',
     hormonas:
-      'La progesterona está en su punto más alto y hacia el final bajan las dos hormonas, hasta que llega la regla. Con progesterona se tolera peor el estrés.',
+      'La progesterona está en su punto más alto y hacia el final bajan las dos hormonas, hasta que llega la regla. La progesterona calma y pide descanso; cuando cae junto al estrógeno, al final, es cuando hay menos aguante.',
     teSientes: 'Más casera, más sensible al estrés, quizá hinchada o con antojos de hidratos. Es normal.',
     teConviene: [
       { tema: 'Comida', texto: 'Hidratos naturales como fruta, patata o calabaza. Los antojos no son falta de voluntad.' },
@@ -85,6 +86,21 @@ export interface FichaExtra {
   titulo: string
   resumen: string
   parrafos: string[]
+}
+
+// Why hormones reach mood. Checked against docs/research/hormonas-y-animo.md: it leaves out what the
+// evidence does not back (dopamine, progesterone and stress). The partner reads the same in src/content/pareja.ts.
+export const FICHA_POR_QUE: FichaExtra = {
+  titulo: 'Por qué pasa esto',
+  resumen: 'Qué tienen que ver tus hormonas con tu ánimo y tu energía.',
+  parrafos: [
+    'Las hormonas del ciclo no se quedan en el útero: también actúan en el cerebro.',
+    'El estrógeno favorece la serotonina, que tiene mucho que ver con el ánimo. Por eso, cuando sube, es habitual notar más claridad y más energía.',
+    'La progesterona no es la mala de la película. Prepara el útero cada mes, y el cuerpo la transforma en una sustancia que calma y da sueño: actúa sobre el mismo freno del cerebro que los ansiolíticos.',
+    'Antes de la regla caen las dos a la vez. Se va parte de ese apoyo de golpe, y por eso esos días hay menos aguante. También se come algo más: no es falta de voluntad.',
+    'Cuánto se nota depende de cada una. Casi todas notan algo. A una de cada cinco, más o menos, le afecta de verdad en el día a día. No es que tengan las hormonas mal: sus niveles son normales, y lo que cambia es cuánto reacciona su cerebro a las subidas y bajadas.',
+    'Si a ti te cambia mucho el ánimo o la vida, coméntalo con tu médica: tiene tratamiento.',
+  ],
 }
 
 export const FICHA_FERTIL: FichaExtra = {
