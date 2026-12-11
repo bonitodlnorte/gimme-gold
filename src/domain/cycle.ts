@@ -32,10 +32,12 @@ export const MIN_PERIOD_DAYS = 2
 export const MAX_PERIOD_DAYS = 10
 const LUTEAL_DAYS = 14
 
+// Pelz calls them Power Phase 1 and 2, after what the body can take, not how she feels: "Poder 2" read as
+// the opposite of its own headline. The ids keep her names; they are stored with notifications already sent.
 export const PHASE_NAMES: Record<Phase, string> = {
-  poder1: 'Poder 1',
+  poder1: 'Despegue',
   manifestacion: 'Manifestación',
-  poder2: 'Poder 2',
+  poder2: 'Descenso',
   mimos: 'Mimos',
 }
 

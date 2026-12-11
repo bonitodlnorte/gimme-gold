@@ -2,6 +2,7 @@
 
 import type { Contraception, CycleSettings, Period } from '../domain/cycle'
 import type { LocalDate } from '../domain/dates'
+import type { Audience } from '../domain/partner'
 import type { PushKeys } from '../lib/push'
 import { supabase } from '../lib/supabase'
 
@@ -114,7 +115,9 @@ export async function deletePeriod(userId: string, start: LocalDate): Promise<vo
   if (error) throw error
 }
 
-// Partner links (D10). Only the SHA-256 of the token is stored; the token travels in the link.
+// Partner links (D10). The partner RPCs look a link up by the SHA-256 of its token. The token is
+// stored too, readable only by her (RLS), so she can copy an active link again. She can have several:
+// one per person, each with its audience and a name (migration 0008).
 
 function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(24))
@@ -127,37 +130,39 @@ async function sha256Hex(text: string): Promise<string> {
 }
 
 export interface PartnerLink {
+  id: string
   createdAt: string
+  /** Null for links created before the token was stored: those can only be revoked. */
+  token: string | null
+  audience: Audience
+  /** Her own name for it ("Marta", "mi tutor"), to tell several apart. */
+  label: string | null
 }
 
-export async function loadPartnerLink(userId: string): Promise<PartnerLink | null> {
+/** Her active links, oldest first. */
+export async function loadPartnerLinks(userId: string): Promise<PartnerLink[]> {
   const { data, error } = await supabase
     .from('partner_links')
-    .select('created_at')
+    .select('id, created_at, token, audience, label')
     .eq('user_id', userId)
     .is('revoked_at', null)
     .gt('expires_at', new Date().toISOString())
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
+    .order('created_at')
   if (error) throw error
-  return data ? { createdAt: data.created_at } : null
+  return (data ?? []).map((row) => ({ id: row.id, createdAt: row.created_at, token: row.token, audience: row.audience, label: row.label }))
 }
 
-export async function revokePartnerLinks(userId: string): Promise<void> {
+export async function revokePartnerLink(id: string): Promise<void> {
+  const { error } = await supabase.from('partner_links').update({ revoked_at: new Date().toISOString() }).eq('id', id)
+  if (error) throw error
+}
+
+/** Creates one more link: the others keep working. Returns the token. */
+export async function createPartnerLink(userId: string, audience: Audience, label: string): Promise<string> {
+  const token = randomToken()
   const { error } = await supabase
     .from('partner_links')
-    .update({ revoked_at: new Date().toISOString() })
-    .eq('user_id', userId)
-    .is('revoked_at', null)
-  if (error) throw error
-}
-
-/** Creates a new link and revokes the previous one, so only one works at a time. Returns the token. */
-export async function createPartnerLink(userId: string): Promise<string> {
-  await revokePartnerLinks(userId)
-  const token = randomToken()
-  const { error } = await supabase.from('partner_links').insert({ user_id: userId, token_hash: await sha256Hex(token) })
+    .insert({ user_id: userId, token_hash: await sha256Hex(token), token, audience, label: label.trim() || null })
   if (error) throw error
   return token
 }

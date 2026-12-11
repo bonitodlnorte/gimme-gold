@@ -104,3 +104,70 @@
   justify-content: center;
   text-decoration: none;
 }
+
+/* One card per active link, then the form for one more. */
+.compartir__links,
+.compartir__new {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compartir__links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compartir__link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compartir__row {
+  display: flex;
+  gap: 10px;
+}
+
+.compartir__row .btn {
+  flex: 1;
+}
+
+.compartir__copied {
+  margin: 0;
+  color: var(--poder2-ink);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.compartir__para {
+  display: flex;
+  gap: 8px;
+}
+
+.compartir__para .chip {
+  flex: 1;
+  min-height: 44px;
+}
+
+.compartir__para .chip[aria-checked='true'] {
+  border-color: var(--go);
+  background: var(--poder2-soft);
+  color: var(--poder2-ink);
+}
+
+.compartir__name {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}

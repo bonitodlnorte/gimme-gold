@@ -21,11 +21,11 @@
 | Cuándo | Título | Cuerpo |
 |---|---|---|
 | Primer día de Manifestación | Entras en Manifestación ✨ | Energía, labia y ganas de todo. Si tienes algo que pedir, negociar o presentar, esta es tu semana. |
-| Primer día de Poder 2 | Entras en Poder 2 | Bajan las hormonas y sube el foco. Buena semana para cerrar cosas; menos buena para decidir a lo loco. |
+| Primer día de Descenso | Entras en la fase de descenso | Bajan las hormonas y sube el foco. Buena semana para cerrar cosas; menos buena para decidir a lo loco. |
 | Primer día de Mimos | Empieza Mimos | Tu cuerpo pide calma, hidratos y agenda ligera. No es pereza, es progesterona. |
 | Dos días antes de la regla prevista | La regla llega en unos dos días | Para que te organices: ibuprofeno, lo que necesites en el bolso y pocos planes. Yo ya me estoy haciendo el muerto. |
 
-- No hay aviso de Poder 1: lo empieza ella al apuntar la regla.
+- No hay aviso de Despegue: lo empieza ella al apuntar la regla.
 - Si la regla se retrasa, no hay segundo aviso ni vuelve a anunciarse Mimos.
 
 ## Para la pareja
@@ -37,7 +37,7 @@ Uno por estado de su vista, con los mismos titulares que ya conoce.
 | Días 1–2 | Día de recarga | Le ha venido la regla. Hoy: espacio, manta y cena hecha. Hazte el muerto, pero un muerto útil. |
 | Desde el día 3 | Vuelve la energía | Se abre la ventana de las conversaciones pendientes. Es ahora o dentro de tres semanas. Yo que tú, ahora. |
 | Manifestación | Está en su mejor momento | Reserva para cenar fuera. Y quítate el chándal, que te he visto. |
-| Poder 2 | Bajón hormonal a la vista | Ni el tema del verano, ni el de tu madre, ni el de quién plancha. Yo he hecho testamento esta mañana. |
+| Descenso | Bajón hormonal a la vista | Ni el tema del verano, ni el de tu madre, ni el de quién plancha. Yo hoy hablo bajito y traigo merienda. |
 | Mimos | Semana de mimos | Calma, hidratos y llevarle la razón un poquito más. No es manipulación, es supervivencia. La tuya. |
 | Últimos 3 días antes de la regla prevista | Código rojo | Faltan pocos días para la regla. Protocolo zarigüeya: manta, series y lo que ella elija. Chocolate en casa. |
 

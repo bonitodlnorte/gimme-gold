@@ -5,15 +5,16 @@ import { Link, useParams } from 'react-router-dom'
 import { Billy, type BillyMood } from '../components/Billy'
 import { Purpurina, celebrateToday, partyFor, useThemeColor, type PartyKind } from '../components/Purpurina'
 import { Flame, PHASE_HEX } from './Plan'
-import { AVISO_ORIENTATIVO_PAREJA, ENLACE_NO_VALIDO, FOTOS_PAREJA, PARA_PAREJA, PLANES_PAREJA, avisoProximo } from '../content/pareja'
+import { AVISO_ORIENTATIVO_PAREJA, ENLACE_NO_VALIDO, FOTOS_PAREJA, NO_ES_CUENTO, POR_QUE_PAREJA, TEXTOS } from '../content/pareja'
 import { avisoPareja } from '../domain/avisos'
 import { toJsDate, today } from '../domain/dates'
-import { partnerStatus, type PartnerSegment, type PartnerState } from '../domain/partner'
+import { partnerStatus, type Audience, type PartnerSegment, type PartnerState } from '../domain/partner'
 import { deletePartnerPushSubscription, fetchPartnerView, savePartnerPushSubscription, type PartnerView } from '../data/store'
 import './Ciclo.css'
 import './Pareja.css'
 
-// The partner's read-only page (D10), opened from the link she shares. No account needed.
+// The read-only page (D10) opened from a link she shares: her partner's (/pareja/) or someone else in her
+// circle (/entorno/). No account needed. Both see the same data; the path picks the copy.
 
 const dateLabel = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'short' })
 const dayMonth = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })
@@ -44,7 +45,7 @@ const MOODS: Record<PartnerState, BillyMood> = {
   'codigo-rojo': 'muerto',
 }
 
-export function ParejaScreen() {
+export function ParejaScreen({ audience = 'pareja' }: { audience?: Audience }) {
   const { token = '' } = useParams()
   const [view, setView] = useState<PartnerView | null | undefined>(undefined)
   const [failed, setFailed] = useState(false)
@@ -83,10 +84,15 @@ export function ParejaScreen() {
   }
 
   return (
-    <ParejaVista view={view}>
-      <Instalar variant="pareja" />
-      <AvisosAjuste variant="pareja" push={push} />
-      <AvisosPrompt variant="pareja" push={push} />
+    <ParejaVista view={view} audience={audience}>
+      {/* Installing and notifications are the partner's: their copy is written for him. */}
+      {audience === 'pareja' && (
+        <>
+          <Instalar variant="pareja" />
+          <AvisosAjuste variant="pareja" push={push} />
+          <AvisosPrompt variant="pareja" push={push} />
+        </>
+      )}
 
       <p className="pareja__footer">Te lo ha compartido ella desde Gimme Gold, y puede retirarlo cuando quiera.</p>
     </ParejaVista>
@@ -94,11 +100,21 @@ export function ParejaScreen() {
 }
 
 /**
- * What the partner sees for a given view. With `preview` it is her looking at his page from her own
+ * What the partner, or someone in her circle, sees for a given view. With `preview` it is her looking at his page from her own
  * account (Compartir): same content, a banner on top, and none of his extras (install, notifications)
  * or parties.
  */
-export function ParejaVista({ view, preview = false, children }: { view: PartnerView; preview?: boolean; children?: ReactNode }) {
+export function ParejaVista({
+  view,
+  audience = 'pareja',
+  preview = false,
+  children,
+}: {
+  view: PartnerView
+  audience?: Audience
+  preview?: boolean
+  children?: ReactNode
+}) {
   const [showAll, setShowAll] = useState(false)
   const [party, setParty] = useState<PartyKind | null>(null)
   useThemeColor(PHASE_HEX[partnerStatus(view, today()).phase])
@@ -117,7 +133,8 @@ export function ParejaVista({ view, preview = false, children }: { view: Partner
   }, [view, preview])
 
   const status = partnerStatus(view, today())
-  const copy = PARA_PAREJA[status.state]
+  const textos = TEXTOS[audience]
+  const copy = textos.estados[status.state]
   const foto = FOTOS_PAREJA[status.state]
   // How long today's moment lasts: more useful to him than Pelz's phase name, and never "Poder 1" on period days.
   const now = status.ahead[0]?.current ? status.ahead[0] : null
@@ -134,10 +151,10 @@ export function ParejaVista({ view, preview = false, children }: { view: Partner
       {party && <Purpurina kind={party} count={PARTNER_DOSE[party]} onDone={() => setParty(null)} />}
       {preview && (
         <p className="pareja__preview">
-          <Link to="/compartir" aria-label="Volver a Tu pareja">
+          <Link to="/compartir" aria-label="Volver a Compartir">
             ‹ Volver
           </Link>
-          <span>Vista previa: esto es lo que ve hoy tu pareja</span>
+          <span>Vista previa: esto es lo que ve hoy {textos.quien}</span>
         </p>
       )}
       <header className="ciclo__date">
@@ -170,7 +187,23 @@ export function ParejaVista({ view, preview = false, children }: { view: Partner
             {copy.billy}
           </p>
 
-          {status.upcoming && <p className="ciclo__note ciclo__note--info">{avisoProximo(status.upcoming.to, status.upcoming.inDays)}</p>}
+          {/* The plain truth next to the joke. Not when phases are only orientative: with hormonal
+              contraception it would not be true, and he must not learn why they are orientative. */}
+          {!status.orientative && (
+            <section className="pareja__pasa">
+              <h2 className="eyebrow">Qué le está pasando</h2>
+              <p>{copy.pasa}</p>
+              <p className="pareja__cuento">{NO_ES_CUENTO}</p>
+              <details>
+                <summary>{POR_QUE_PAREJA.titulo}</summary>
+                {POR_QUE_PAREJA.parrafos.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </details>
+            </section>
+          )}
+
+          {status.upcoming && <p className="ciclo__note ciclo__note--info">{textos.avisoProximo(status.upcoming.to, status.upcoming.inDays)}</p>}
           {status.orientative && <p className="ciclo__note ciclo__note--warn">{AVISO_ORIENTATIVO_PAREJA}</p>}
         </div>
 
@@ -208,10 +241,10 @@ export function ParejaVista({ view, preview = false, children }: { view: Partner
                     {seg.estimated && ' (aprox.)'}
                   </span>
                   <span className="pareja__what">
-                    {PLANES_PAREJA[seg.state].titulo}
+                    {textos.planes[seg.state].titulo}
                     {fire(seg.state)}
                   </span>
-                  <span className="pareja__ideas">{PLANES_PAREJA[seg.state].ideas.join(' · ')}</span>
+                  <span className="pareja__ideas">{textos.planes[seg.state].ideas.join(' · ')}</span>
                 </li>
               ))}
             </ol>

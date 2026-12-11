@@ -1,7 +1,7 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Billy, type BillyMood } from '../components/Billy'
 import { TabBar } from '../components/TabBar'
-import { FICHA_ANTICONCEPTIVOS, FICHA_FERTIL, FICHAS_FASE, FUENTE, type FichaExtra } from '../content/aprender'
+import { FICHA_ANTICONCEPTIVOS, FICHA_FERTIL, FICHA_POR_QUE, FICHAS_FASE, FUENTE, type FichaExtra } from '../content/aprender'
 import { PHASE_NAMES, phaseRanges, type Phase } from '../domain/cycle'
 import './Ciclo.css'
 import './Historial.css'
@@ -11,7 +11,7 @@ import './Aprender.css'
 
 const PHASES: Phase[] = ['poder1', 'manifestacion', 'poder2', 'mimos']
 const MOODS: Record<Phase, BillyMood> = { poder1: 'pesas', manifestacion: 'bailando', poder2: 'spa', mimos: 'muerto' }
-const EXTRAS: Record<string, FichaExtra> = { 'ventana-fertil': FICHA_FERTIL, anticonceptivos: FICHA_ANTICONCEPTIVOS }
+const EXTRAS: Record<string, FichaExtra> = { 'por-que': FICHA_POR_QUE, 'ventana-fertil': FICHA_FERTIL, anticonceptivos: FICHA_ANTICONCEPTIVOS }
 
 interface Props {
   /** Her estimated cycle length, to show each phase with her own days. */
