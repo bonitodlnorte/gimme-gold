@@ -182,6 +182,16 @@ export function App() {
         }
       />
       <Route
+        path="/compartir/vista/entorno"
+        element={
+          <ParejaVista
+            preview
+            audience="entorno"
+            view={{ cycleStart: status.cycleStart, cycleLength: status.estimate.length, orientative: status.showWarning }}
+          />
+        }
+      />
+      <Route
         path="/ajustes"
         element={
           <AjustesScreen

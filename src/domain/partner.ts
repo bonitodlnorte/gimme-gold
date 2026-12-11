@@ -5,6 +5,9 @@
 import { phaseForCycleDay, type Phase } from './cycle.js'
 import { addDays, daysBetween, type LocalDate } from './dates.js'
 
+/** Who a link is for: it picks the copy. Both see the same data. */
+export type Audience = 'pareja' | 'entorno'
+
 /** Phases plus the first days of the period and the countdown at the end of Mimos. */
 export type PartnerState = 'regla' | Phase | 'codigo-rojo'
 

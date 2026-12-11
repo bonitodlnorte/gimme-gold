@@ -251,10 +251,10 @@ export function AjustesScreen({ email, settings, periods, estimate, avisos, onSa
 
       <section className="ajustes__section" aria-labelledby="ajustes-pareja">
         <h2 id="ajustes-pareja" className="eyebrow">
-          Pareja
+          Compartir
         </h2>
         <Link to="/compartir" className="ajustes__row">
-          <span>Compartir con tu pareja</span>
+          <span>Compartir con tu pareja o tu entorno</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 6l6 6-6 6" />
           </svg>
@@ -283,7 +283,7 @@ export function AjustesScreen({ email, settings, periods, estimate, avisos, onSa
           <div className="ajustes__danger" role="alert">
             <Billy mood="muerto" size={90} />
             <p>
-              Si te vas, me hago el muerto de verdad. Se borran tu cuenta, tus reglas, tus notas y el enlace de tu pareja.{' '}
+              Si te vas, me hago el muerto de verdad. Se borran tu cuenta, tus reglas, tus notas y los enlaces que hayas compartido.{' '}
               <strong>No se puede deshacer.</strong>
             </p>
             <button type="button" className="btn ajustes__delete" disabled={busy} onClick={deleteAll}>

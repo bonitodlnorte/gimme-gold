@@ -242,3 +242,34 @@ Además, la ficha nueva «Por qué pasa esto» (punto 2) y el cambio de nombres 
 - **Retraso de la regla.** La vista se queda en Código rojo, y su texto sirve tal cual: no cuenta días ni dice que la regla haya llegado.
 - **Dónde va el bloque.** Propuesta: debajo de Billy y antes de «Buen plan», siempre visible. «Por qué pasa esto» va plegado, porque es largo.
 - **Revisión médica.** Hecha: Alex validó los textos con un médico el 11 dic 2026.
+
+---
+
+# Vista de entorno: borrador
+
+> Borrador para que Alex calibre el tono (D7). Ya está en el código (`PARA_ENTORNO` en `src/content/pareja.ts`).
+> Origen: la misma beta-tester quería compartirlo con «cualquier persona que esté en tu entorno y que
+> te quiera entender», no solo una pareja. Su ejemplo: su tutor de un programa de emprendimiento.
+
+## Decisiones (Alex, 11 dic 2026)
+
+- **Mismo detalle que la pareja:** nombra la regla y explica las hormonas. Sigue sin enseñar fertilidad, retrasos, notas ni historial.
+- **Billy tal cual:** mismo humor y mismas imágenes. Solo cambia lo romántico por trabajo y amigos.
+- **Varios enlaces a la vez**, cada uno con su destinatario (pareja o entorno) y un nombre opcional. Se revocan por separado.
+- **Sin avisos ni instalación** en la vista de entorno: los textos de las notificaciones están escritos para la pareja.
+- El destinatario va en la ruta del enlace: `/pareja/…` o `/entorno/…`. Los dos ven los mismos datos.
+
+## Qué cambia respecto a la pareja
+
+Titulares, fotos, «Qué le está pasando», la línea fija y «Por qué pasa esto» son los mismos. Cambian el texto de Billy, «Buen plan», «Mejor no» y «Lo que viene»:
+
+| Estado | Billy | Buen plan | Mejor no |
+|---|---|---|---|
+| Día de recarga | …hazte el muerto, pero un muerto útil que le quita una reunión de encima y le trae un café. | Darle margen · Lo urgente, por escrito · Un café sin preguntar | Reuniones maratonianas · Temas pendientes · Preguntar «¿estás bien?» cada hora |
+| Vuelve la energía | …Si tienes algo que plantearle, es ahora o dentro de tres semanas. Yo que tú, ahora. | Hablar eso que tenéis pendiente · Planificar · Tareas que piden cabeza | Dejar lo difícil para la semana de Mimos (créeme) |
+| Su mejor momento | …Hoy sí: dale la presentación, la negociación o el cliente difícil. Y espabila, que te adelanta por la derecha. | Presentaciones · Lanzar algo nuevo · Planes con gente | Tenerla rellenando hojas de cálculo. Ya habrá tiempo |
+| Bajón hormonal | …Hoy no saques el tema del presupuesto, ni el de los plazos, ni el de quién se dejó el táper en la nevera. Yo hoy hablo bajito y traigo merienda. | Cerrar cosas empezadas · Trabajo de foco · Plan tranquilo | Decisiones gordas · Discusiones · Reunión sorpresa a última hora |
+| Semana de mimos | Igual que la pareja. | Agenda ligera · Avisar con tiempo · Algo rico en la merienda | Marrones de última hora · Sacar temas pendientes · Comentar lo que come |
+| Código rojo | …Plan de hoy: lo justo, sin prisas y lo que ella diga. | Lo que ella elija · Chocolate a mano · Dejarlo para la semana que viene | Cualquier cosa que empiece por «tenemos que hablar» |
+
+Avisos de lo que viene: «Guárdale lo importante» (Manifestación), «Ve aligerando la agenda» (Mimos) y «Que no falte chocolate» (regla).

@@ -13,6 +13,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         {/* The partner page needs no account, so it sits outside the signed-in app. */}
         <Route path="/pareja/:token" element={<ParejaScreen />} />
+        <Route path="/entorno/:token" element={<ParejaScreen audience="entorno" />} />
         <Route path="/privacidad" element={<PrivacidadScreen />} />
         <Route path="/instalar/:token" element={<TraspasoScreen />} />
         <Route path="*" element={<App />} />

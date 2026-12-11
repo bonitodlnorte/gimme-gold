@@ -1,6 +1,6 @@
 // Partner view copy (D10). Draft from docs/textos-pareja.md: Alex calibrates the tone.
 
-import type { PartnerState } from '../domain/partner'
+import type { Audience, PartnerState } from '../domain/partner'
 
 export interface PartnerCopy {
   headline: string
@@ -108,7 +108,7 @@ export const PLANES_PAREJA: Record<PartnerState, { titulo: string; ideas: string
 
 type Upcoming = 'regla' | 'manifestacion' | 'poder2' | 'mimos'
 
-export function avisoProximo(to: Upcoming, inDays: number): string {
+function avisoProximoPareja(to: Upcoming, inDays: number): string {
   const en = inDays === 1 ? 'Mañana' : `En ${inDays} días`
   switch (to) {
     case 'manifestacion':
@@ -122,6 +122,89 @@ export function avisoProximo(to: Upcoming, inDays: number): string {
         ? 'La regla llega mañana, más o menos. Revisa que haya ibuprofeno en casa. Y chocolate.'
         : `La regla llega en unos ${inDays} días. Revisa que haya ibuprofeno en casa. Y chocolate.`
   }
+}
+
+// For her circle (a mentor, a colleague, a friend): the same Billy and the same explanation, with work
+// and friends where the partner has dinners and foot rubs. Draft: Alex calibrates the tone.
+export const PARA_ENTORNO: Record<PartnerState, PartnerCopy> = {
+  regla: {
+    ...PARA_PAREJA.regla,
+    billy:
+      'Empieza un ciclo nuevo y su cuerpo está en modo recarga. Hoy necesita espacio, calma y cero explicaciones. Tú haz lo que yo: hazte el muerto, pero un muerto útil que le quita una reunión de encima y le trae un café.',
+    goodPlan: ['Darle margen', 'Lo urgente, por escrito', 'Un café sin preguntar'],
+    avoid: ['Reuniones maratonianas', 'Temas pendientes', 'Preguntar «¿estás bien?» cada hora'],
+  },
+  poder1: {
+    ...PARA_PAREJA.poder1,
+    billy:
+      '¡Buenas noticias, superviviente! Se abre la ventana de las conversaciones pendientes: hoy tiene la cabeza despejada y ganas de dejar las cosas resueltas. Si tienes algo que plantearle, es ahora o dentro de tres semanas. Yo que tú, ahora.',
+    goodPlan: ['Hablar eso que tenéis pendiente', 'Planificar', 'Tareas que piden cabeza'],
+    avoid: ['Dejar lo difícil para la semana de Mimos (créeme)'],
+  },
+  manifestacion: {
+    ...PARA_PAREJA.manifestacion,
+    billy:
+      'Ojo, que esto se anima. Está con energía, con labia y con ganas de todo. Hoy sí: dale la presentación, la negociación o el cliente difícil. Y espabila, que te adelanta por la derecha.',
+    goodPlan: ['Presentaciones', 'Lanzar algo nuevo', 'Planes con gente'],
+    avoid: ['Tenerla rellenando hojas de cálculo. Ya habrá tiempo'],
+  },
+  poder2: {
+    ...PARA_PAREJA.poder2,
+    billy:
+      'Las hormonas se han ido de vacaciones sin avisar. Hoy no saques el tema del presupuesto, ni el de los plazos, ni el de quién se dejó el táper en la nevera. Yo hoy hablo bajito y traigo merienda.',
+    goodPlan: ['Cerrar cosas empezadas', 'Trabajo de foco', 'Plan tranquilo'],
+    avoid: ['Decisiones gordas', 'Discusiones', 'Reunión sorpresa a última hora'],
+  },
+  mimos: {
+    ...PARA_PAREJA.mimos,
+    goodPlan: ['Agenda ligera', 'Avisar con tiempo', 'Algo rico en la merienda'],
+    avoid: ['Marrones de última hora', 'Sacar temas pendientes', 'Comentar lo que come'],
+  },
+  'codigo-rojo': {
+    ...PARA_PAREJA['codigo-rojo'],
+    billy:
+      'Activa el protocolo zarigüeya: patas arriba, lengua fuera y ni un movimiento hasta nuevo aviso. Si te ve con vida, que sea trayendo chocolate. Plan de hoy: lo justo, sin prisas y lo que ella diga.',
+    goodPlan: ['Lo que ella elija', 'Chocolate a mano', 'Dejarlo para la semana que viene'],
+    avoid: ['Cualquier cosa que empiece por «tenemos que hablar»'],
+  },
+}
+
+export const PLANES_ENTORNO: Record<PartnerState, { titulo: string; ideas: string[] }> = {
+  regla: { titulo: 'Día de recarga', ideas: ['Dale espacio', 'Nada de reuniones largas', 'Chocolate a mano'] },
+  poder1: { titulo: 'Vuelve la energía', ideas: ['Esa conversación pendiente', 'Planificar el mes', 'Plan con gente'] },
+  manifestacion: { titulo: 'Su mejor momento', ideas: ['Presentaciones y negociaciones', 'Lanzar algo nuevo', 'Comida de equipo o plan con amigos'] },
+  poder2: { titulo: 'Las hormonas bajan', ideas: ['Cerrar lo empezado', 'Planes tranquilos', 'Nada de decisiones gordas'] },
+  mimos: { titulo: 'Semana de mimos', ideas: ['Agenda ligera', 'Avisar con tiempo', 'Su capricho favorito'] },
+  'codigo-rojo': { titulo: 'Código rojo', ideas: ['Lo imprescindible y poco más', 'Sin sorpresas', 'Cero «tenemos que hablar»'] },
+}
+
+function avisoProximoEntorno(to: Upcoming, inDays: number): string {
+  const en = inDays === 1 ? 'Mañana' : `En ${inDays} días`
+  switch (to) {
+    case 'manifestacion':
+      return `${en} empieza su mejor momento. Guárdale lo importante.`
+    case 'poder2':
+      return `${en} bajan las hormonas. Si tenéis algo importante que hablar, mejor antes.`
+    case 'mimos':
+      return `${en} empieza la semana de mimos. Ve aligerando la agenda.`
+    case 'regla':
+      return inDays === 1 ? 'La regla llega mañana, más o menos. Que no falte chocolate.' : `La regla llega en unos ${inDays} días. Que no falte chocolate.`
+  }
+}
+
+/** Everything that changes with who reads the page. Photos, the explanation and the notices are shared. */
+export const TEXTOS: Record<
+  Audience,
+  {
+    estados: Record<PartnerState, PartnerCopy>
+    planes: Record<PartnerState, { titulo: string; ideas: string[] }>
+    avisoProximo: (to: Upcoming, inDays: number) => string
+    /** How she calls this reader on her own screens. */
+    quien: string
+  }
+> = {
+  pareja: { estados: PARA_PAREJA, planes: PLANES_PAREJA, avisoProximo: avisoProximoPareja, quien: 'tu pareja' },
+  entorno: { estados: PARA_ENTORNO, planes: PLANES_ENTORNO, avisoProximo: avisoProximoEntorno, quien: 'tu entorno' },
 }
 
 /** Closes "Qué le está pasando", the same every day. */

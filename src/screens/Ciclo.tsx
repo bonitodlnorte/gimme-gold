@@ -92,7 +92,7 @@ export function CicloScreen({ status, contraception, periods, avisos, onPeriodSt
             <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
             <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2" />
           </svg>
-          Pareja
+          Compartir
         </Link>
         <Link to="/ajustes" className="ciclo__share ciclo__settings" aria-label="Ajustes">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
