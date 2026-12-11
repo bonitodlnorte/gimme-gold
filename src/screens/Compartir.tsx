@@ -6,8 +6,9 @@ import './Alta.css'
 import './Historial.css'
 import './Compartir.css'
 
-// G-Compartir: one partner link at a time, with no expiry: she revokes it or replaces it. Only its hash is stored, so the link itself can only be
-// shared right after creating it; sharing again creates a new one and the old one stops working.
+// G-Compartir: one partner link at a time, with no expiry. While it is active she can copy it again,
+// replace it with a new one (the old one stops working) or revoke it. Links created before the
+// token was stored cannot be shown again: those can only be replaced or revoked.
 
 const longDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long' })
 
@@ -25,9 +26,10 @@ async function share(url: string): Promise<'shared' | 'copied' | 'cancelled'> {
   return 'copied'
 }
 
+const urlOf = (token: string) => `${window.location.origin}/pareja/${token}`
+
 export function CompartirScreen({ userId }: { userId: string }) {
   const [link, setLink] = useState<PartnerLink | null | undefined>(undefined)
-  const [fresh, setFresh] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -51,18 +53,19 @@ export function CompartirScreen({ userId }: { userId: string }) {
   const createAndShare = () =>
     run(async () => {
       const token = await createPartnerLink(userId)
-      const url = `${window.location.origin}/pareja/${token}`
-      setFresh(url)
       setLink(await loadPartnerLink(userId))
-      setCopied((await share(url)) === 'copied')
+      setCopied((await share(urlOf(token))) === 'copied')
     })
 
   const revoke = () =>
     run(async () => {
       await revokePartnerLinks(userId)
       setLink(null)
-      setFresh(null)
+      setCopied(false)
     })
+
+  const url = link?.token ? urlOf(link.token) : null
+  const shareAgain = () => run(async () => setCopied((await share(url!)) === 'copied'))
 
   return (
     <main className="screen compartir">
@@ -93,15 +96,10 @@ export function CompartirScreen({ userId }: { userId: string }) {
 
       {failed && <p className="alta__error">Algo ha fallado. Prueba otra vez.</p>}
 
-      {fresh && (
+      {url && (
         <div className="compartir__fresh">
-          <p>
-            {copied ? '¡Copiado! Pégaselo por donde habléis.' : 'Este es el enlace. Guárdalo bien: no te lo puedo volver a enseñar.'}
-          </p>
-          <input readOnly value={fresh} onFocus={(e) => e.currentTarget.select()} aria-label="Enlace para tu pareja" />
-          <button type="button" className="alta__link" onClick={async () => setCopied((await share(fresh)) === 'copied')}>
-            Compartir otra vez
-          </button>
+          <p>{copied ? '¡Copiado! Pégaselo por donde habléis.' : 'Este es su enlace. Puedes volver a por él cuando quieras.'}</p>
+          <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label="Enlace para tu pareja" />
         </div>
       )}
 
@@ -115,15 +113,22 @@ export function CompartirScreen({ userId }: { userId: string }) {
               </span>
               <span className="compartir__dot" aria-hidden="true" />
             </div>
-            {!fresh && (
-              <button type="button" className="btn btn--go" disabled={busy} onClick={createAndShare}>
-                Crear enlace nuevo
+            {url && (
+              <button type="button" className="btn btn--go" disabled={busy} onClick={shareAgain}>
+                Compartir enlace
               </button>
             )}
+            <button type="button" className={url ? 'btn btn--ghost' : 'btn btn--go'} disabled={busy} onClick={createAndShare}>
+              Crear enlace nuevo
+            </button>
             <button type="button" className="btn btn--ghost" disabled={busy} onClick={revoke}>
               Revocar acceso
             </button>
-            {!fresh && <p className="alta__hint">Si creas uno nuevo, el anterior deja de funcionar.</p>}
+            <p className="alta__hint">
+              {url
+                ? 'Si creas uno nuevo, el anterior deja de funcionar.'
+                : 'Este enlace es de antes de que pudiera guardártelo, así que no te lo puedo enseñar. Si creas uno nuevo, el anterior deja de funcionar.'}
+            </p>
           </>
         ) : (
           <button type="button" className="btn btn--go" disabled={busy} onClick={createAndShare}>

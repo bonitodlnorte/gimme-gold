@@ -114,7 +114,8 @@ export async function deletePeriod(userId: string, start: LocalDate): Promise<vo
   if (error) throw error
 }
 
-// Partner links (D10). Only the SHA-256 of the token is stored; the token travels in the link.
+// Partner links (D10). The partner RPCs look a link up by the SHA-256 of its token. The token is
+// stored too, readable only by her (RLS), so she can copy her active link again.
 
 function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(24))
@@ -128,12 +129,14 @@ async function sha256Hex(text: string): Promise<string> {
 
 export interface PartnerLink {
   createdAt: string
+  /** Null for links created before the token was stored: those can only be replaced. */
+  token: string | null
 }
 
 export async function loadPartnerLink(userId: string): Promise<PartnerLink | null> {
   const { data, error } = await supabase
     .from('partner_links')
-    .select('created_at')
+    .select('created_at, token')
     .eq('user_id', userId)
     .is('revoked_at', null)
     .gt('expires_at', new Date().toISOString())
@@ -141,7 +144,7 @@ export async function loadPartnerLink(userId: string): Promise<PartnerLink | nul
     .limit(1)
     .maybeSingle()
   if (error) throw error
-  return data ? { createdAt: data.created_at } : null
+  return data ? { createdAt: data.created_at, token: data.token } : null
 }
 
 export async function revokePartnerLinks(userId: string): Promise<void> {
@@ -157,7 +160,7 @@ export async function revokePartnerLinks(userId: string): Promise<void> {
 export async function createPartnerLink(userId: string): Promise<string> {
   await revokePartnerLinks(userId)
   const token = randomToken()
-  const { error } = await supabase.from('partner_links').insert({ user_id: userId, token_hash: await sha256Hex(token) })
+  const { error } = await supabase.from('partner_links').insert({ user_id: userId, token_hash: await sha256Hex(token), token })
   if (error) throw error
   return token
 }
